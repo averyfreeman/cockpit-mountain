@@ -1,4 +1,11 @@
-import { suite, test, expect } from "vitest";
+import { suite, test, expect, vi } from "vitest";
+
+// The parser needs the pure helpers, without starting a host driver in a
+// browser test runner that differs from the pinned Houston workspace runner.
+vi.mock("@45drives/houston-common-lib", async () => ({
+  ...(await import("../../../../../../vendor/houston-common/houston-common-lib/lib/errors.ts")),
+  ...(await import("../../../../../../vendor/houston-common/houston-common-lib/lib/syntax/regex-snippets.ts")),
+}));
 import { ok, err } from "neverthrow";
 import {
   NFSClientOptionsParser,
