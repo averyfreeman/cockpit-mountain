@@ -6,6 +6,17 @@
 
 set -euf
 
+# Prefer system development metadata and let an external Node installation
+# resolve Debian's multiarch JavaScript packages during dpkg-buildpackage.
+export PKG_CONFIG="${PKG_CONFIG:-/usr/bin/pkg-config}"
+if [ -z "${NODE_PATH:-}" ]; then
+	multiarch=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+	node_modules_path="/usr/lib/$multiarch/nodejs"
+	if [ -d "$node_modules_path" ]; then
+		export NODE_PATH="$node_modules_path"
+	fi
+fi
+
 mydir=$(dirname "$(realpath "$0")")
 
 usage()
@@ -68,6 +79,7 @@ fi
 cp -r tools/debian .
 # plug in our version
 sed -i "1 s/(0-/(${version}-/" debian/changelog
+unset LD_LIBRARY_PATH
 dpkg-buildpackage -us -uc -b -j"$(nproc)"
 cd -
 

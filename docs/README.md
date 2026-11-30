@@ -7,6 +7,7 @@ and runnable examples live in [`../examples/`](../examples/).
 - `decisions/`: dependency policy, compatibility exceptions, and migration
   records.
 - `PROJECTS.md`: project index with workspace paths and build entrypoints.
+- `BUILDING-DEBS.md`: clean-clone monorepo build and Debian package workflow.
 
 Refactored code lives on each repository's `main`; the prior code is preserved
 on `deprecated/pre-refactor` (or the existing repository-specific legacy branch).

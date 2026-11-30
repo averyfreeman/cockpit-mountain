@@ -10,6 +10,7 @@
 **/output/
 **/rpmbuild/
 **/runtime-npm-modules.txt
+/tmp/
 **/.pytest_cache/
 **/__pycache__/
 **/.cache/

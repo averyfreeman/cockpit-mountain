@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+quick=0
+cockpit_package_tmp=''
+export PKG_CONFIG="${PKG_CONFIG:-/usr/bin/pkg-config}"
+if [[ -z "${NODE_PATH:-}" ]]; then
+    node_multiarch=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+    system_node_modules="/usr/lib/$node_multiarch/nodejs"
+    if [[ -d "$system_node_modules" ]]; then
+        export NODE_PATH="$system_node_modules"
+    fi
+fi
+
+restore_cockpit_node_modules() {
+    [[ -n "$cockpit_package_tmp" ]] || return 0
+
+    if [[ -L "$root/cockpit/node_modules" && "$(readlink "$root/cockpit/node_modules")" == node-cache ]]; then
+        rm -- "$root/cockpit/node_modules"
+    fi
+    if [[ -e "$cockpit_package_tmp/node_modules" || -L "$cockpit_package_tmp/node_modules" ]]; then
+        mv -- "$cockpit_package_tmp/node_modules" "$root/cockpit/node_modules"
+    fi
+    if [[ -e "$cockpit_package_tmp/package-lock.json" ]]; then
+        mv -- "$cockpit_package_tmp/package-lock.json" "$root/cockpit/package-lock.json"
+    else
+        rm -f -- "$root/cockpit/package-lock.json"
+    fi
+    rm -rf -- "$cockpit_package_tmp"
+    cockpit_package_tmp=''
+}
+
+trap restore_cockpit_node_modules EXIT
+
+usage() {
+    printf 'Usage: %s [--quick]\n' "${0##*/}"
+}
+
+while (($#)); do
+    case "$1" in
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -q|--quick)
+            quick=1
+            ;;
+        --)
+            shift
+            break
+            ;;
+        *)
+            printf '%s: unknown option: %s\n' "${0##*/}" "$1" >&2
+            usage >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
+if (($#)); then
+    usage >&2
+    exit 2
+fi
+
+for tool in git node pnpm make dpkg-deb python3; do
+    command -v "$tool" >/dev/null || { printf '%s: required command not found: %s\n' "${0##*/}" "$tool" >&2; exit 1; }
+done
+
+node_major=$(node -p 'Number(process.versions.node.split(".")[0])')
+if ((node_major < 24)); then
+    printf '%s: Node.js 24 or newer is required (found %s)\n' "${0##*/}" "$(node --version)" >&2
+    exit 1
+fi
+
+cd -- "$root"
+git submodule update --init --recursive
+pnpm install --frozen-lockfile
+pnpm run build
+
+# Some developer environments put a custom pkg-config shim earlier on PATH.
+# Prefer an explicitly selected pkg-config, otherwise use the system binary
+# for the native Cockpit configure step.
+(cd cockpit && PKG_CONFIG="${PKG_CONFIG:-/usr/bin/pkg-config}" ./autogen.sh --prefix=/usr)
+make -C cockpit -j"$(nproc)"
+
+quick_args=()
+if ((quick)); then
+    quick_args=(--quick)
+fi
+
+if [[ ! -f cockpit/node-cache/.package-lock.json ]]; then
+    printf '%s: missing pinned Cockpit node-cache submodule; run git submodule update --init --recursive\n' "${0##*/}" >&2
+    exit 1
+fi
+
+# The monorepo pnpm build owns cockpit/node_modules. Cockpit's Debian source
+# builder expects its upstream npm cache there, so swap it in only while the
+# core source tarball and .debs are created, then put the pnpm workspace back.
+cockpit_package_tmp=$(mktemp -d "$root/cockpit/.build-debs.XXXXXX")
+if [[ -e cockpit/node_modules || -L cockpit/node_modules ]]; then
+    mv -- cockpit/node_modules "$cockpit_package_tmp/node_modules"
+fi
+if [[ -e cockpit/package-lock.json ]]; then
+    cp -a -- cockpit/package-lock.json "$cockpit_package_tmp/package-lock.json"
+fi
+ln -s node-cache cockpit/node_modules
+cp -- cockpit/node-cache/.package-lock.json cockpit/package-lock.json
+env -u LD_LIBRARY_PATH "$root/cockpit/tools/make-debs" "${quick_args[@]}"
+restore_cockpit_node_modules
+
+for script in \
+    plugins/cockpit-machines/tools/make-debs \
+    plugins/cockpit-podman/tools/make-debs \
+    examples/cockpit-starter-lessons/tools/make-debs \
+    plugins/cockpit-sensors/tools/make-debs \
+    plugins/cockpit-podman-docker-compose/tools/make-debs; do
+    if [[ ! -x "$script" ]]; then
+        printf '%s: missing executable: %s\n' "${0##*/}" "$script" >&2
+        exit 1
+    fi
+    "$root/$script" "${quick_args[@]}"
+done
+
+python3 tools/make-module-deb.py --all \
+    --exclude-project plugins/cockpit-machines \
+    --exclude-project plugins/cockpit-podman \
+    --exclude-project examples/cockpit-starter-lessons \
+    --exclude-project plugins/cockpit-sensors \
+    --exclude-project plugins/cockpit-podman-docker-compose \
+    "${quick_args[@]}"
+python3 tools/write-deb-manifest.py

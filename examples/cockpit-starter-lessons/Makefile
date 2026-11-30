@@ -1,7 +1,7 @@
 # extract name from package.json
 PACKAGE_NAME := $(shell awk '/"name":/ {gsub(/[",]/, "", $$2); print $$2}' package.json)
 RPM_NAME := cockpit-$(PACKAGE_NAME)
-VERSION := $(shell T=$$(git describe 2>/dev/null) || T=1; echo $$T | tr '-' '.')
+VERSION := $(shell T=$$(git describe 2>/dev/null) || T=0+git$$(git rev-parse --short HEAD 2>/dev/null || echo unknown); echo $$T | tr '-' '.')
 ifeq ($(TEST_OS),)
 TEST_OS = centos-9-stream
 endif
@@ -35,13 +35,21 @@ COCKPIT_REPO_FILES = \
 
 COCKPIT_REPO_URL = https://github.com/averyfreeman/cockpit.git
 COCKPIT_REPO_COMMIT = 64ed0b09ff51d7de34d89bcf22549d6e335c4ca1 # includes Oxlint helper and React 19-compatible shared UI types
+COCKPIT_REPO_ROOT = $(abspath $(CURDIR)/../../cockpit)
 
 $(COCKPIT_REPO_FILES): $(COCKPIT_REPO_STAMP)
 COCKPIT_REPO_TREE = '$(strip $(COCKPIT_REPO_COMMIT))^{tree}'
 $(COCKPIT_REPO_STAMP): Makefile
-	@git rev-list --quiet --objects $(COCKPIT_REPO_TREE) -- 2>/dev/null || \
-	    git fetch --no-tags --no-write-fetch-head --depth=1 $(COCKPIT_REPO_URL) $(COCKPIT_REPO_COMMIT)
-	git archive $(COCKPIT_REPO_TREE) -- $(COCKPIT_REPO_FILES) | tar x
+	@if [ -f "$(COCKPIT_REPO_ROOT)/$(COCKPIT_REPO_STAMP)" ]; then \
+		mkdir -p pkg test tools && \
+		cp -a "$(COCKPIT_REPO_ROOT)/pkg/lib" pkg/ && \
+		cp -a "$(COCKPIT_REPO_ROOT)/test/common" test/ && \
+		cp -a "$(COCKPIT_REPO_ROOT)/tools/build-debian-copyright" "$(COCKPIT_REPO_ROOT)/tools/node-modules" tools/; \
+	else \
+		git cat-file -e "$(COCKPIT_REPO_TREE):pkg/lib/cockpit-po-plugin.js" 2>/dev/null || \
+		    git fetch --no-tags --no-write-fetch-head --depth=1 $(COCKPIT_REPO_URL) $(COCKPIT_REPO_COMMIT); \
+		git archive $(COCKPIT_REPO_TREE) -- $(COCKPIT_REPO_FILES) | tar x; \
+	fi
 
 #
 # i18n

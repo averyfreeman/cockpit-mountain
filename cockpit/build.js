@@ -138,7 +138,7 @@ const reactCanonicalResolvePlugin = {
 
             const [output, metadata] = shellOutput;
             const reactImplementations = Object.keys(metadata.inputs).filter(input =>
-                /(?:^|\/)react\/cjs\/react\.(?:development|production)\.js$/.test(input.replaceAll('\\', '/')));
+                /(?:^|\/)react\/cjs\/react\.(?:development|production(?:\.min)?)\.js$/.test(input.replaceAll('\\', '/')));
             if (reactImplementations.length !== 1) {
                 return {
                     errors: [{

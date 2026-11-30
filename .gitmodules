@@ -1,3 +1,15 @@
 [submodule "houston-common"]
 	path = vendor/houston-common
 	url = https://github.com/averyfreeman/houston-common.git
+[submodule "cockpit-vendor-beipack"]
+	path = cockpit/vendor/beipack
+	url = https://github.com/allisonkarlitskaya/beipack.git
+[submodule "cockpit-vendor-ferny"]
+	path = cockpit/vendor/ferny
+	url = https://github.com/allisonkarlitskaya/ferny.git
+[submodule "cockpit-vendor-systemd-ctypes"]
+	path = cockpit/vendor/systemd_ctypes
+	url = https://github.com/allisonkarlitskaya/systemd_ctypes.git
+[submodule "cockpit-node-cache"]
+	path = cockpit/node-cache
+	url = https://github.com/cockpit-project/node-cache.git

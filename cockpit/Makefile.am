@@ -31,7 +31,7 @@ CLEANFILES += cockpit-*.tar.xz
 # The spec also gets patched to declare bundled NPM dependencies.
 EXTRA_DIST += $(EXTRA_FILES)
 distdir: $(DISTFILES)
-	@if [ -e '$(srcdir)/.git' ]; then \
+	@if git -C '$(srcdir)' rev-parse --is-inside-work-tree >/dev/null 2>&1; then \
 		git -C '$(srcdir)' ls-files -x test/reference .fmf .cockpit-ci plans pkg test tools > .extra_dist.tmp && \
 		mv .extra_dist.tmp '$(srcdir)/.extra_dist'; fi
 	$(MAKE) $(AM_MAKEFLAGS) distdir-am EXTRA_FILES="$$(tr '\n' ' ' < $(srcdir)/.extra_dist) .extra_dist"

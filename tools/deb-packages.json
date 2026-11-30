@@ -1,0 +1,382 @@
+{
+  "packages": [
+    {
+      "project": "plugins/Cockpit-Doas-Janitor",
+      "package": "cockpit-sudo-manager",
+      "version_sources": ["package.json"],
+      "description": "Cockpit interface for managing sudo policy",
+      "depends": ["cockpit-bridge", "sudo", "python3 (>= 3.11)"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/sudo-manager", "contents": true},
+        {"source": "backend", "destination": "usr/share/cockpit/sudo-manager/backend", "contents": true},
+        {"source": "sudo-commands.d", "destination": "usr/share/cockpit/sudo-manager/sudo-commands.d", "contents": true},
+        {"source": "templates", "destination": "usr/share/cockpit/sudo-manager/templates", "contents": true},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-sudo-manager/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-sudo-manager/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/Cockpit-Nameserver-Daemon",
+      "package": "cockpit-dns-bind",
+      "version_sources": ["package.json"],
+      "description": "Cockpit interface for managing BIND DNS servers",
+      "depends": ["cockpit-bridge", "bind9", "python3"],
+      "directories": [{"path": "var/lib/cockpit-dns-bind/backups", "mode": "0700"}],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/dns-bind", "contents": true},
+        {"source": "backend", "destination": "usr/share/cockpit/dns-bind/backend", "contents": true},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-dns-bind/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-dns-bind/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-backblaze-b2-backup",
+      "package": "cockpit-backblaze-b2",
+      "version_sources": [],
+      "description": "Cockpit interface for Backblaze B2 backups",
+      "depends": ["cockpit-bridge"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/backblaze-b2", "contents": true},
+        {"source": "org.cockpit_project.backblaze_b2.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit_project.backblaze_b2.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-backblaze-b2/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-backblaze-b2/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-benchmark",
+      "package": "cockpit-benchmark",
+      "version_sources": ["manifest.json"],
+      "description": "Visual storage benchmark utility for Cockpit",
+      "depends": ["cockpit-bridge", "python3", "fio"],
+      "payload": [
+        {"source": "benchmark/dist", "destination": "usr/share/cockpit/benchmark", "contents": true},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-benchmark/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-benchmark/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-cloudflared",
+      "package": "cockpit-cloudflared",
+      "version_sources": ["package.json"],
+      "description": "Cloudflare tunnel management for Cockpit",
+      "depends": ["cockpit-bridge"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/cloudflared", "contents": true},
+        {"source": "org.cockpit-project.cloudflared.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit-project.cloudflared.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-cloudflared/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-cloudflared/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-download-weighstation",
+      "package": "cockpit-download-superstation",
+      "version_sources": ["package.json"],
+      "description": "Download Superstation plugin for Cockpit",
+      "depends": ["cockpit-bridge"],
+      "suggests": ["podman | docker.io"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/cockpit-download-superstation", "contents": true},
+        {"source": "manifest.json", "destination": "usr/share/cockpit/cockpit-download-superstation/manifest.json"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-download-superstation/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-file-sharing",
+      "package": "cockpit-file-sharing",
+      "version_sources": ["manifest.json"],
+      "description": "File sharing management plugin for Cockpit",
+      "depends": ["cockpit-bridge", "coreutils", "curl", "attr", "findutils", "hostname", "iproute2", "libc-bin", "systemd", "nfs-kernel-server", "samba-common-bin", "python3-botocore"],
+      "payload": [
+        {"source": "file-sharing/dist", "destination": "usr/share/cockpit/file-sharing", "contents": true},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-file-sharing/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-file-sharing/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-headscale",
+      "package": "cockpit-headscale",
+      "version_sources": ["package.json"],
+      "description": "Headscale management application for Cockpit",
+      "depends": ["cockpit-bridge"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/headscale", "contents": true},
+        {"source": "org.cockpit-project.headscale.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit-project.headscale.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-headscale/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-headscale/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-navigator",
+      "package": "cockpit-navigator",
+      "version_sources": ["manifest.json"],
+      "description": "Featureful file system browser for Cockpit",
+      "depends": ["cockpit-bridge", "python3", "rsync", "zip", "file", "coreutils", "inotify-tools"],
+      "payload": [
+        {"source": "navigator", "destination": "usr/share/cockpit/navigator", "contents": true},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-navigator/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-navigator/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-machines",
+      "package": "cockpit-machines",
+      "version_sources": [],
+      "source_control": "plugins/cockpit-machines/packaging/debian/control",
+      "description": "Cockpit user interface for virtual machines",
+      "depends": [
+        "cockpit-bridge (>= 215)",
+        "libvirt-daemon-system",
+        "libvirt-clients | libvirt-bin",
+        "libvirt-dbus",
+        "virt-install (>= 3.0.0) | virtinst (>= 3.0.0)"
+      ],
+      "suggests": ["python3-gi", "gir1.2-libosinfo-1.0", "qemu-block-extra"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/machines", "contents": true},
+        {"source": "org.cockpit_project.machines.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit_project.machines.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-machines/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-machines/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-podman",
+      "package": "cockpit-podman",
+      "version_sources": [],
+      "source_control": "plugins/cockpit-podman/packaging/debian/control",
+      "description": "Cockpit component for Podman containers",
+      "depends": ["cockpit-bridge", "podman (>= 2.0.4)"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/podman", "contents": true},
+        {"source": "org.cockpit_project.podman.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit_project.podman.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-podman/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-podman/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-sensors",
+      "package": "cockpit-sensors",
+      "version_sources": [],
+      "source_control": "plugins/cockpit-sensors/packaging/cockpit-sensors.control",
+      "description": "Cockpit module that displays all data reported by lm-sensors",
+      "depends": ["cockpit-bridge", "lm-sensors"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/sensors", "contents": true},
+        {"source": "org.cockpit_project.sensors.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit_project.sensors.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-sensors/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-sensors/README.md"}
+      ]
+    },
+    {
+      "project": "examples/cockpit-starter-lessons",
+      "package": "cockpit-starter-kit",
+      "version_sources": [],
+      "source_control": "examples/cockpit-starter-lessons/packaging/debian/control",
+      "description": "Cockpit starter kit example module",
+      "depends": ["cockpit-bridge"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/starter-kit", "contents": true},
+        {"source": "org.cockpit_project.starter_kit.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit_project.starter_kit.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-starter-kit/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-starter-kit/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-podman-docker-compose",
+      "package": "cockpit-compose",
+      "version_sources": [],
+      "source_control": "plugins/cockpit-podman-docker-compose/debian/control",
+      "description": "Docker Compose management plugin for Cockpit",
+      "depends": ["cockpit-bridge"],
+      "suggests": ["docker-compose-plugin"],
+      "payload": [
+        {"source": "src/main.js", "destination": "usr/share/cockpit/cockpit-compose/main.js"},
+        {"source": "src/main.css", "destination": "usr/share/cockpit/cockpit-compose/main.css"},
+        {"source": "src/manifest.json", "destination": "usr/share/cockpit/cockpit-compose/manifest.json"},
+        {"source": "src/index.html", "destination": "usr/share/cockpit/cockpit-compose/index.html"},
+        {"source": "src/assets", "destination": "usr/share/cockpit/cockpit-compose/assets", "contents": true},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-compose/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-compose/README.md"},
+        {"source": "THIRD-PARTY-NOTICES.txt", "destination": "usr/share/doc/cockpit-compose/THIRD-PARTY-NOTICES.txt"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-tawny-port-floorboard",
+      "package": "cockpit-port-forward",
+      "version_sources": ["package.json"],
+      "description": "Cockpit interface for firewalld port forwarding",
+      "depends": ["cockpit-bridge", "firewalld"],
+      "payload": [
+        {"source": "port-forward", "destination": "usr/share/cockpit/port-forward", "contents": true},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-port-forward/copyright"},
+        {"source": "readme.md", "destination": "usr/share/doc/cockpit-port-forward/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-tailscale",
+      "package": "cockpit-tailscale",
+      "version_sources": ["package.json"],
+      "description": "Tailscale management application for Cockpit",
+      "depends": ["cockpit-bridge", "tailscale"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/tailscale", "contents": true},
+        {"source": "org.cockpit-project.tailscale.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit-project.tailscale.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-tailscale/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-tailscale/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/cockpit-tailscaled",
+      "package": "cockpit-tailscaled",
+      "version_sources": ["package.json"],
+      "description": "Tailscale daemon management application for Cockpit",
+      "depends": ["cockpit-bridge", "tailscale"],
+      "conflicts": ["cockpit-tailscale"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/tailscale", "contents": true},
+        {"source": "org.cockpit-project.tailscaled.metainfo.xml", "destination": "usr/share/metainfo/org.cockpit-project.tailscaled.metainfo.xml"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-tailscaled/copyright"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-tailscaled/README.md"}
+      ]
+    },
+    {
+      "project": "plugins/manifest-destinys-child",
+      "package": "cockpit-manifest",
+      "version_sources": ["VERSION"],
+      "description": "Download manager plugin for Cockpit",
+      "depends": ["cockpit-bridge", "aria2", "systemd"],
+      "payload": [
+        {"source": "manifest.json", "destination": "usr/share/cockpit/manifest/manifest.json"},
+        {"source": "index.html", "destination": "usr/share/cockpit/manifest/index.html"},
+        {"source": "VERSION", "destination": "usr/share/cockpit/manifest/VERSION"},
+        {"source": "css", "destination": "usr/share/cockpit/manifest/css", "contents": true},
+        {"source": "js", "destination": "usr/share/cockpit/manifest/js", "contents": true},
+        {"source": "html", "destination": "usr/share/cockpit/manifest/html", "contents": true},
+        {"source": "screenshots", "destination": "usr/share/cockpit/manifest/screenshots", "contents": true},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-manifest/README.md"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-manifest/copyright"}
+      ],
+      "directories": [{"path": "etc/cockpit/manifest", "mode": "0755"}],
+      "version_files": ["etc/cockpit/manifest/installed-version"]
+    },
+    {
+      "project": "plugins/rustdesk-pilot",
+      "package": "cockpit-pilot",
+      "version_sources": ["VERSION"],
+      "description": "RustDesk server management plugin for Cockpit",
+      "depends": ["cockpit-bridge", "curl", "python3", "systemd"],
+      "payload": [
+        {"source": "manifest.json", "destination": "usr/share/cockpit/pilot/manifest.json"},
+        {"source": "index.html", "destination": "usr/share/cockpit/pilot/index.html"},
+        {"source": "VERSION", "destination": "usr/share/cockpit/pilot/VERSION"},
+        {"source": "css", "destination": "usr/share/cockpit/pilot/css", "contents": true},
+        {"source": "js", "destination": "usr/share/cockpit/pilot/js", "contents": true},
+        {"source": "html", "destination": "usr/share/cockpit/pilot/html", "contents": true},
+        {"source": "libexec", "destination": "usr/share/cockpit/pilot/libexec", "contents": true},
+        {"source": "libexec/pilot-exec", "destination": "usr/libexec/pilot/pilot-exec"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-pilot/README.md"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-pilot/copyright"}
+      ],
+      "directories": [
+        {"path": "etc/pilot/servers", "mode": "0700"},
+        {"path": "var/lib/pilot/runs", "mode": "0750"}
+      ],
+      "version_files": ["etc/pilot/installed-version"]
+    },
+    {
+      "project": "plugins/rusty-coathanger",
+      "package": "cockpit-hangar",
+      "version_sources": ["VERSION"],
+      "description": "Scheduled backup and recovery plugin for Cockpit",
+      "depends": ["cockpit-bridge", "restic", "rclone", "systemd", "python3"],
+      "suggests": ["rear"],
+      "payload": [
+        {"source": "manifest.json", "destination": "usr/share/cockpit/hangar/manifest.json"},
+        {"source": "index.html", "destination": "usr/share/cockpit/hangar/index.html"},
+        {"source": "VERSION", "destination": "usr/share/cockpit/hangar/VERSION"},
+        {"source": "css", "destination": "usr/share/cockpit/hangar/css", "contents": true},
+        {"source": "js", "destination": "usr/share/cockpit/hangar/js", "contents": true},
+        {"source": "html", "destination": "usr/share/cockpit/hangar/html", "contents": true},
+        {"source": "screenshots", "destination": "usr/share/cockpit/hangar/screenshots", "contents": true},
+        {"source": "libexec", "destination": "usr/share/cockpit/hangar/libexec", "contents": true},
+        {"source": "libexec/hangar-run", "destination": "usr/libexec/hangar/hangar-run"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-hangar/README.md"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-hangar/copyright"}
+      ],
+      "directories": [
+        {"path": "etc/hangar/repos", "mode": "0700"},
+        {"path": "etc/hangar/jobs", "mode": "0755"},
+        {"path": "var/cache/hangar/restic", "mode": "0700"}
+      ],
+      "version_files": ["etc/hangar/installed-version"]
+    },
+    {
+      "project": "plugins/smarmy-spelunker",
+      "package": "cockpit-explorer",
+      "version_sources": ["VERSION"],
+      "description": "File manager plugin for Cockpit",
+      "depends": ["cockpit-bridge", "python3", "tmux", "rsync", "unzip", "zip", "git"],
+      "suggests": ["gh"],
+      "payload": [
+        {"source": "manifest.json", "destination": "usr/share/cockpit/explorer/manifest.json"},
+        {"source": "index.html", "destination": "usr/share/cockpit/explorer/index.html"},
+        {"source": "VERSION", "destination": "usr/share/cockpit/explorer/VERSION"},
+        {"source": "css", "destination": "usr/share/cockpit/explorer/css", "contents": true},
+        {"source": "js", "destination": "usr/share/cockpit/explorer/js", "contents": true},
+        {"source": "html", "destination": "usr/share/cockpit/explorer/html", "contents": true},
+        {"source": "actions", "destination": "usr/share/cockpit/explorer/actions", "contents": true},
+        {"source": "screenshots", "destination": "usr/share/cockpit/explorer/screenshots", "contents": true},
+        {"source": "report", "destination": "usr/share/cockpit/explorer/report", "contents": true},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-explorer/README.md"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-explorer/copyright"}
+      ],
+      "directories": [{"path": "etc/cockpit/explorer", "mode": "0755"}],
+      "version_files": ["etc/cockpit/explorer/installed-version"]
+    },
+    {
+      "project": "plugins/systemd-cocktainer",
+      "package": "cockpit-nspawn",
+      "version_sources": ["package.json"],
+      "description": "systemd-nspawn container management plugin for Cockpit",
+      "depends": ["cockpit-bridge (>= 300)", "systemd-container", "rsync"],
+      "payload": [
+        {"source": "dist", "destination": "usr/share/cockpit/nspawn", "contents": true},
+        {"source": "src/pull-backup/dispatch.sh", "destination": "usr/local/lib/nspawn-pull/dispatch.sh"},
+        {"source": "src/pull-backup/pre-snapshot.sh", "destination": "usr/local/lib/nspawn-pull/pre-snapshot.sh"},
+        {"source": "src/pull-backup/snapshot-db.sh", "destination": "usr/local/lib/nspawn-pull/snapshot-db.sh"},
+        {"source": "src/pull-backup/restore-after-backup.sh", "destination": "usr/local/lib/nspawn-pull/restore-after-backup.sh"},
+        {"source": "src/pull-backup/list-capabilities.sh", "destination": "usr/local/lib/nspawn-pull/list-capabilities.sh"},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-nspawn/README.md"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-nspawn/copyright"}
+      ]
+    },
+    {
+      "project": "plugins/ubuntu-cockpit-perineum",
+      "package": "cockpit-package-manager",
+      "version_sources": ["package.json"],
+      "description": "PackageKit package manager plugin for Cockpit",
+      "depends": ["cockpit-bridge", "packagekit"],
+      "payload": [
+        {"source": "packagemanager", "destination": "usr/share/cockpit/packagemanager", "contents": true},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-package-manager/README.md"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-package-manager/copyright"}
+      ]
+    },
+    {
+      "project": "plugins/zz-top",
+      "package": "cockpit-ctop",
+      "version_sources": ["VERSION"],
+      "description": "btop-style system monitor plugin for Cockpit",
+      "depends": ["cockpit-bridge (>= 215)"],
+      "suggests": ["lm-sensors", "podman", "docker.io"],
+      "payload": [
+        {"source": "manifest.json", "destination": "usr/share/cockpit/ctop/manifest.json"},
+        {"source": "index.html", "destination": "usr/share/cockpit/ctop/index.html"},
+        {"source": "index.css", "destination": "usr/share/cockpit/ctop/index.css"},
+        {"source": "VERSION", "destination": "usr/share/cockpit/ctop/VERSION"},
+        {"source": "src", "destination": "usr/share/cockpit/ctop/src", "contents": true},
+        {"source": "README.md", "destination": "usr/share/doc/cockpit-ctop/README.md"},
+        {"source": "LICENSE", "destination": "usr/share/doc/cockpit-ctop/copyright"}
+      ]
+    }
+  ]
+}

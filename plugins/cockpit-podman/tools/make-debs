@@ -10,6 +10,19 @@ set -euo pipefail
 caller_dir=$PWD
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo_root=$(cd -- "$script_dir/.." && pwd)
+monorepo_root=$(cd -- "$script_dir/../../.." && pwd)
+
+if [[ -f "$monorepo_root/tools/deb-packages.json" ]]; then
+    case $# in
+        0) exec python3 "$monorepo_root/tools/make-module-deb.py" --project plugins/cockpit-podman ;;
+        1)
+            case "$1" in
+                --quick|-q) exec python3 "$monorepo_root/tools/make-module-deb.py" --project plugins/cockpit-podman --quick ;;
+                --help|-h) exec python3 "$monorepo_root/tools/make-module-deb.py" --help ;;
+            esac
+            ;;
+    esac
+fi
 
 usage() {
     printf 'Usage: %s [--quick] [source-tarball]\n' "${0##*/}"
