@@ -28,6 +28,7 @@
     "base:reset": "yalc retreat --all && npm install"
   },
   "devDependencies": {
+    "@codemirror/state": "6.7.6",
     "@patternfly/react-core": "catalog:",
     "@patternfly/react-icons": "catalog:",
     "@playwright/test": "^1.64.0",
@@ -39,12 +40,12 @@
     "@vitest/coverage-v8": "catalog:",
     "esbuild": "catalog:",
     "jsdom": "^30.1.2",
+    "oxlint": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "scheduler": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:",
-    "oxlint": "catalog:"
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=24"
