@@ -9,10 +9,10 @@ import process from 'node:process';
 
 import { sassPlugin } from 'esbuild-sass-plugin';
 
-import { cockpitPoEsbuildPlugin } from './pkg/lib/cockpit-po-plugin.js';
-import { cockpitRsyncEsbuildPlugin } from './pkg/lib/cockpit-rsync-plugin.js';
-import { cleanPlugin } from './pkg/lib/esbuild-cleanup-plugin.js';
-import { cockpitCompressPlugin } from './pkg/lib/esbuild-compress-plugin.js';
+import { cockpitPoEsbuildPlugin } from '../../cockpit/pkg/lib/cockpit-po-plugin.js';
+import { cockpitRsyncEsbuildPlugin } from '../../cockpit/pkg/lib/cockpit-rsync-plugin.js';
+import { cleanPlugin } from '../../cockpit/pkg/lib/esbuild-cleanup-plugin.js';
+import { cockpitCompressPlugin } from '../../cockpit/pkg/lib/esbuild-compress-plugin.js';
 
 const useWasm = os.arch() !== 'x64';
 
@@ -34,7 +34,7 @@ const esbuild = await (async () => {
 
 const production = process.env.NODE_ENV === 'production';
 // List of directories to use when using import statements
-const nodePaths = ['pkg/lib'];
+const nodePaths = ['../../cockpit/pkg/lib'];
 const outdir = 'dist';
 
 // Obtain package name from package.json
