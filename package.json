@@ -12,7 +12,7 @@
     "build:vendor": "pnpm --filter @45drives/houston-common-css run build:css && pnpm --filter @45drives/houston-common-lib run build && pnpm --filter @45drives/houston-common-ui run build",
     "build": "pnpm run build:vendor && pnpm --recursive --workspace-concurrency=1 --if-present --filter '!@45drives/*' run build",
     "test": "pnpm --recursive --workspace-concurrency=1 --if-present run test",
-    "check:cockpit": "make -C cockpit codecheck",
+    "check:cockpit": "pnpm --dir cockpit lint && pnpm --dir cockpit stylelint",
     "check": "pnpm run lint && pnpm run build:vendor && pnpm run test && pnpm --recursive --workspace-concurrency=1 --if-present --filter '!@45drives/*' run build && pnpm run check:cockpit"
   },
   "devDependencies": {

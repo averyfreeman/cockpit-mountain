@@ -60,6 +60,9 @@ pnpm install --frozen-lockfile
 pnpm run build
 ```
 
+The root `pnpm check` command runs the workspace suites and the Cockpit core
+Oxlint and Stylelint commands documented in `cockpit/HACKING.md`.
+
 The root build compiles the Houston Common CSS, library, and UI packages before
 building workspace projects. Static modules without a build script are shipped
 from their checked-in runtime files.
