@@ -30,4 +30,4 @@ if (($#)); then
     exit 2
 fi
 
-python3 "$root/tools/make-module-deb.py" --project plugins/cockpit-podman-docker-compose "${quick_args[@]}"
+python3 "$root/tools/make-module-deb.py" --project plugins/cockpit-compose "${quick_args[@]}"

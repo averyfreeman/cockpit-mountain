@@ -1,7 +1,7 @@
 {
   "packages": [
     {
-      "project": "plugins/Cockpit-Doas-Janitor",
+      "project": "plugins/Cockpit-SUDO-Manager",
       "package": "cockpit-sudo-manager",
       "version_sources": ["package.json"],
       "description": "Cockpit interface for managing sudo policy",
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "project": "plugins/Cockpit-Nameserver-Daemon",
+      "project": "plugins/Cockpit-DNS_Bind",
       "package": "cockpit-dns-bind",
       "version_sources": ["package.json"],
       "description": "Cockpit interface for managing BIND DNS servers",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "project": "plugins/cockpit-backblaze-b2-backup",
+      "project": "plugins/backblaze-b2",
       "package": "cockpit-backblaze-b2",
       "version_sources": [],
       "description": "Cockpit interface for Backblaze B2 backups",
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "project": "plugins/cockpit-download-weighstation",
+      "project": "plugins/cockpit-download-superstation",
       "package": "cockpit-download-superstation",
       "version_sources": ["package.json"],
       "description": "Download Superstation plugin for Cockpit",
@@ -181,10 +181,10 @@
       ]
     },
     {
-      "project": "plugins/cockpit-podman-docker-compose",
+      "project": "plugins/cockpit-compose",
       "package": "cockpit-compose",
       "version_sources": [],
-      "source_control": "plugins/cockpit-podman-docker-compose/debian/control",
+      "source_control": "plugins/cockpit-compose/debian/control",
       "description": "Docker Compose management plugin for Cockpit",
       "depends": ["cockpit-bridge"],
       "suggests": ["docker-compose-plugin"],
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "project": "plugins/cockpit-tawny-port-floorboard",
+      "project": "plugins/cockpit-port-forward",
       "package": "cockpit-port-forward",
       "version_sources": ["package.json"],
       "description": "Cockpit interface for firewalld port forwarding",
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "project": "plugins/manifest-destinys-child",
+      "project": "plugins/manifest",
       "package": "cockpit-manifest",
       "version_sources": ["VERSION"],
       "description": "Download manager plugin for Cockpit",
@@ -259,7 +259,7 @@
       "version_files": ["etc/cockpit/manifest/installed-version"]
     },
     {
-      "project": "plugins/rustdesk-pilot",
+      "project": "plugins/pilot",
       "package": "cockpit-pilot",
       "version_sources": ["VERSION"],
       "description": "RustDesk server management plugin for Cockpit",
@@ -283,7 +283,7 @@
       "version_files": ["etc/pilot/installed-version"]
     },
     {
-      "project": "plugins/rusty-coathanger",
+      "project": "plugins/hangar",
       "package": "cockpit-hangar",
       "version_sources": ["VERSION"],
       "description": "Scheduled backup and recovery plugin for Cockpit",
@@ -310,7 +310,7 @@
       "version_files": ["etc/hangar/installed-version"]
     },
     {
-      "project": "plugins/smarmy-spelunker",
+      "project": "plugins/explorer",
       "package": "cockpit-explorer",
       "version_sources": ["VERSION"],
       "description": "File manager plugin for Cockpit",
@@ -333,7 +333,7 @@
       "version_files": ["etc/cockpit/explorer/installed-version"]
     },
     {
-      "project": "plugins/systemd-cocktainer",
+      "project": "plugins/cockpit-nspawn",
       "package": "cockpit-nspawn",
       "version_sources": ["package.json"],
       "description": "systemd-nspawn container management plugin for Cockpit",
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "project": "plugins/ubuntu-cockpit-perineum",
+      "project": "plugins/cockpit-package-manager",
       "package": "cockpit-package-manager",
       "version_sources": ["package.json"],
       "description": "PackageKit package manager plugin for Cockpit",
@@ -362,7 +362,7 @@
       ]
     },
     {
-      "project": "plugins/zz-top",
+      "project": "plugins/ctop",
       "package": "cockpit-ctop",
       "version_sources": ["VERSION"],
       "description": "btop-style system monitor plugin for Cockpit",

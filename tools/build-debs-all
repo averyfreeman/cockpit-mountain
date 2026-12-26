@@ -114,7 +114,7 @@ for script in \
     plugins/cockpit-podman/tools/make-debs \
     examples/cockpit-starter-lessons/tools/make-debs \
     plugins/cockpit-sensors/tools/make-debs \
-    plugins/cockpit-podman-docker-compose/tools/make-debs; do
+    plugins/cockpit-compose/tools/make-debs; do
     if [[ ! -x "$script" ]]; then
         printf '%s: missing executable: %s\n' "${0##*/}" "$script" >&2
         exit 1
@@ -127,6 +127,6 @@ python3 tools/make-module-deb.py --all \
     --exclude-project plugins/cockpit-podman \
     --exclude-project examples/cockpit-starter-lessons \
     --exclude-project plugins/cockpit-sensors \
-    --exclude-project plugins/cockpit-podman-docker-compose \
+    --exclude-project plugins/cockpit-compose \
     "${quick_args[@]}"
 python3 tools/write-deb-manifest.py

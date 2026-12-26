@@ -125,13 +125,13 @@ To build individual packages directly:
 ./plugins/cockpit-podman/tools/make-debs --quick
 ./examples/cockpit-starter-lessons/tools/make-debs --quick
 ./plugins/cockpit-sensors/tools/make-debs --quick
-./plugins/cockpit-podman-docker-compose/tools/make-debs --quick
+./plugins/cockpit-compose/tools/make-debs --quick
 python3 tools/make-module-deb.py --all \
   --exclude-project plugins/cockpit-machines \
   --exclude-project plugins/cockpit-podman \
   --exclude-project examples/cockpit-starter-lessons \
   --exclude-project plugins/cockpit-sensors \
-  --exclude-project plugins/cockpit-podman-docker-compose --quick
+  --exclude-project plugins/cockpit-compose --quick
 ```
 
 The last command builds the modules handled by the shared package metadata. It

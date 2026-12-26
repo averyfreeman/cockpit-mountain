@@ -436,7 +436,7 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  plugins/Cockpit-Doas-Janitor:
+  plugins/Cockpit-SUDO-Manager:
     dependencies:
       '@patternfly/patternfly':
         specifier: 'catalog:'
@@ -506,7 +506,7 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  plugins/Cockpit-Nameserver-Daemon:
+  plugins/Cockpit-DNS_Bind:
     dependencies:
       '@patternfly/patternfly':
         specifier: 'catalog:'
@@ -573,7 +573,7 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  plugins/cockpit-backblaze-b2-backup:
+  plugins/backblaze-b2:
     dependencies:
       '@patternfly/patternfly':
         specifier: 'catalog:'
@@ -774,7 +774,7 @@ importers:
         specifier: 'catalog:'
         version: 8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(jiti@1.21.7)(sass-embedded@1.106.1)(sass@1.106.1)(yaml@2.9.1)
 
-  plugins/cockpit-download-weighstation:
+  plugins/cockpit-download-superstation:
     dependencies:
       '@patternfly/react-core':
         specifier: 'catalog:'
@@ -1154,7 +1154,7 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  plugins/cockpit-podman-docker-compose:
+  plugins/cockpit-compose:
     dependencies:
       '@codemirror/lang-yaml':
         specifier: ^6.1.3
@@ -1440,7 +1440,7 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  plugins/cockpit-tawny-port-floorboard:
+  plugins/cockpit-port-forward:
     dependencies:
       '@patternfly/react-core':
         specifier: 'catalog:'
@@ -1468,31 +1468,31 @@ importers:
         specifier: 'catalog:'
         version: 8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(jiti@1.21.7)(sass-embedded@1.106.1)(sass@1.106.1)(yaml@2.9.1)
 
-  plugins/manifest-destinys-child:
+  plugins/manifest:
     devDependencies:
       playwright:
         specifier: ^1.48.0
         version: 1.64.1
 
-  plugins/rustdesk-pilot:
+  plugins/pilot:
     devDependencies:
       playwright:
         specifier: ^1.49.0
         version: 1.64.1
 
-  plugins/rusty-coathanger:
+  plugins/hangar:
     devDependencies:
       playwright:
         specifier: ^1.49.0
         version: 1.64.1
 
-  plugins/smarmy-spelunker:
+  plugins/explorer:
     devDependencies:
       playwright:
         specifier: ^1.49.0
         version: 1.64.1
 
-  plugins/systemd-cocktainer:
+  plugins/cockpit-nspawn:
     dependencies:
       '@patternfly/patternfly':
         specifier: 'catalog:'
@@ -1535,7 +1535,7 @@ importers:
         specifier: 'catalog:'
         version: 1.90.0
 
-  plugins/ubuntu-cockpit-perineum:
+  plugins/cockpit-package-manager:
     dependencies:
       react-window:
         specifier: ^2.2.2
@@ -1590,7 +1590,7 @@ importers:
         specifier: 'catalog:'
         version: 5.0.5(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@30.1.3)(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(jiti@1.21.7)(sass-embedded@1.106.1)(sass@1.106.1)(yaml@2.9.1))
 
-  plugins/zz-top:
+  plugins/ctop:
     devDependencies:
       playwright-core:
         specifier: ^1.61.1
